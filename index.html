@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير تقييم الوثائق - المركز السعودي للأعمال</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-chart-bar"></i>
+                <span>تقرير تقييم الوثائق - SBC</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-target="part1">الجزء الأول: أدلة العمل</a>
+                <a href="#" class="nav-link" data-target="part2">الجزء الثاني: التوصيفات الوظيفية</a>
+                <button class="btn-print" onclick="printReport()">
+                    <i class="fas fa-print"></i> طباعة التقرير
+                </button>
+                <button class="btn-dark-mode" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- محتوى التقرير الرئيسي -->
+    <main class="main-content">
+        <!-- الجزء الأول: تقييم أدلة العمل -->
+        <section id="part1" class="report-part active">
+            <!-- صفحة الغلاف -->
+            <div class="cover-page">
+                <div class="cover-header">
+                    <div class="cover-logo">SBC</div>
+                    <h1>تقرير تقييم أدلة العمل </h1>
+                    <h2>كأساس لتصميم قاموس الجدارات الوظيفية</h2>
+                    <h3>المركز السعودي للأعمال</h3>
+                </div>
+                
+                <div class="cover-info">
+                    <div class="info-card">
+                        <i class="fas fa-user-tie"></i>
+                        <div>
+                            <h4>المعد</h4>
+                            <p>المستشار: د. أمين السلمي</p>
+                            <p>متابعة المستشار: د. عبدالرحمن الجابر</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4>فريق العمل</h4>
+                            <p>فريق استشاري متخصص في إدارة الجدارات الوظيفية</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <h4>جهة العمل</h4>
+                            <p>المركز السعودي للأعمال</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <h4>التاريخ</h4>
+                            <p>......../......../1446هـ</p>
+                            <p>......../......../2025م</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- فهرس التقرير -->
+            <div class="table-of-contents">
+                <h2><i class="fas fa-list"></i> فهرس التقرير</h2>
+                <div class="toc-content">
+                    <ol class="toc-list">
+                        <li><a href="#sec1-intro">مقدمة</a></li>
+                        <li><a href="#sec1-methodology">نطاق العمل ومنهجية التقييم</a></li>
+                        <li><a href="#sec1-organization">المنظومة التنظيمية والتشغيلية</a></li>
+                        <li><a href="#sec1-procedures">تقييم أدلة الإجراءات</a></li>
+                        <li><a href="#sec1-job-descriptions">تقييم بطاقات الوصف الوظيفي</a></li>
+                        <li><a href="#sec1-alignment">تحليل الاتساق بين الهيكل–العمليات–الأدوار</a></li>
+                        <li><a href="#sec1-swot">تحليل SWOT الموحد</a></li>
+                        <li><a href="#sec1-recommendations">التوصيات التطويرية</a></li>
+                        <li><a href="#sec1-visual">المخططات المرئية الداعمة</a></li>
+                        <li><a href="#sec1-conclusion">الخاتمة والتوصيات الختامية</a></li>
+                    </ol>
+                    
+                    <div class="toc-summary">
+                        <h3><i class="fas fa-chart-pie"></i> ملخص المؤشرات</h3>
+                        <div class="summary-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">جدارات فنية</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">45%</div>
+                                <div class="stat-label">جدارات سلوكية</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">30%</div>
+                                <div class="stat-label">جدارات قيادية</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوى التقرير -->
+            <div class="report-sections">
+                <!-- مقدمة -->
+                <section id="sec1-intro" class="report-section">
+                    <h2><span class="section-number">1</span> مقدمة</h2>
+                    <div class="section-content">
+                        <p>يهدف هذا التقرير إلى تقييم نضج أدلة العمل والتوصيفات الوظيفية في المركز السعودي للأعمال كأساس لبناء قاموس جدارات وظيفية متكامل، وفق منهجية مهنية تعتمد على:</p>
+                        <div class="methodology-points">
+                            <div class="point">
+                                <i class="fas fa-file-alt"></i>
+                                <h4>المراجعة الوثائقية الشاملة</h4>
+                                <p>إجراءات تشغيلية، بطاقات وظيفية، هياكل تنظيمية</p>
+                            </div>
+                            <div class="point">
+                                <i class="fas fa-project-diagram"></i>
+                                <h4>النمذجة العملية</h4>
+                                <p>BPMN وتحليل الأدوار RACI</p>
+                            </div>
+                            <div class="point">
+                                <i class="fas fa-globe"></i>
+                                <h4>المقارنة المرجعية</h4>
+                                <p>مع أفضل الممارسات العالمية CIPD, SHRM</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- منهجية التقييم -->
+                <section id="sec1-methodology" class="report-section">
+                    <h2><span class="section-number">2</span> نطاق العمل ومنهجية التقييم</h2>
+                    <div class="section-content">
+                        <h3>2.1 النطاق</h3>
+                        <div class="scope-grid">
+                            <div class="scope-item">
+                                <div class="scope-icon"><i class="fas fa-book"></i></div>
+                                <h4>أدلة الإجراءات</h4>
+                                <p>إجراءات الجودة، المنصات الرقمية، مركز الاتصال، التقارير، متابعة الفروع</p>
+                            </div>
+                            <div class="scope-item">
+                                <div class="scope-icon"><i class="fas fa-id-card"></i></div>
+                                <h4>البطاقات الوظيفية</h4>
+                                <p>جميع المستويات (قيادي، إشرافي، تنفيذي، مساند)</p>
+                            </div>
+                            <div class="scope-item">
+                                <div class="scope-icon"><i class="fas fa-sitemap"></i></div>
+                                <h4>الهيكل التنظيمي</h4>
+                                <p>تحليل التمايز بين العائلات الوظيفية</p>
+                            </div>
+                        </div>
+
+                        <h3>2.2 المنهجية</h3>
+                        <div class="methodology-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>تحليل الوثائق</h4>
+                                    <p>مراجعة نقدية لتحديد الثغرات والنقاط القوية</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>نمذجة العمليات</h4>
+                                    <p>BPMN لخرائط عمليات موحدة</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>تحليل الأدوار</h4>
+                                    <p>RACI لتوضيح المسؤوليات عبر المستويات</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>بناء القاموس الأولي</h4>
+                                    <p>تصنيف الجدارات إلى قائمة موحدة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- المنظومة التنظيمية -->
+                <section id="sec1-organization" class="report-section">
+                    <h2><span class="section-number">3</span> المنظومة التنظيمية والتشغيلية</h2>
+                    <div class="section-content">
+                        <h3>3.1 الهيكل التنظيمي</h3>
+                        <div class="organization-chart">
+                            <div class="org-level">
+                                <div class="org-node main">وكيل الوزارة لخدمة العملاء والفروع</div>
+                            </div>
+                            <div class="org-level">
+                                <div class="org-node">الإدارة العامة للجودة ومراقبة الأداء</div>
+                                <div class="org-node">الإدارة العامة لخدمات المنصات الرقمية</div>
+                                <div class="org-node">الإدارة العامة لتطوير الأنظمة والسياسات</div>
+                                <div class="org-node">الإدارة العامة للشراكات وتطوير القدرات</div>
+                                <div class="org-node">الإدارة العامة لمراكز المستثمرين والفروع</div>
+                                <div class="org-node">الإدارة العامة لتجربة المستثمر</div>
+                                <div class="org-node">الإدارة العامة لمركز الاتصال</div>
+                            </div>
+                        </div>
+
+                        <h3>3.2 سلاسل القيمة المحورية</h3>
+                        <div class="value-chain">
+                            <div class="value-item">
+                                <div class="value-icon"><i class="fas fa-cogs"></i></div>
+                                <h4>السياسات والأنظمة</h4>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon"><i class="fas fa-tasks"></i></div>
+                                <h4>تشغيل الخدمات والجودة</h4>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon"><i class="fas fa-desktop"></i></div>
+                                <h4>المنصات والقنوات الرقمية</h4>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon"><i class="fas fa-user-tie"></i></div>
+                                <h4>تجربة المستثمر</h4>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon"><i class="fas fa-chart-line"></i></div>
+                                <h4>التحليل والتحسين المستمر</h4>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- تقييم أدلة الإجراءات -->
+                <section id="sec1-procedures" class="report-section">
+                    <h2><span class="section-number">4</span> تقييم أدلة الإجراءات</h2>
+                    <div class="section-content">
+                        <h3>4.1 الاتساق مع منهجيات BPMN/RACI</h3>
+                        <div class="evaluation-results">
+                            <div class="positive">
+                                <h4><i class="fas fa-check-circle"></i> الإيجابيات</h4>
+                                <p>هيكلة الإجراءات متوافقة مع معايير BPMN، مع وجود مؤشرات أداء ومخاطر</p>
+                            </div>
+                            <div class="negative">
+                                <h4><i class="fas fa-exclamation-circle"></i> التحديات</h4>
+                                <p>تفاوت مستوى التفصيل بين الإجراءات. عدم وجود بوابات قرار واضحة في بعض الخرائط</p>
+                            </div>
+                        </div>
+
+                        <h3>4.2 ملاءمة التفصيل لاستخلاص الجدارات</h3>
+                        <div class="evaluation-results">
+                            <div class="positive">
+                                <h4><i class="fas fa-check-circle"></i> الإيجابيات</h4>
+                                <p>وصف الخطوات يغطي سلوكيات قابلة للتحويل إلى جدارات</p>
+                            </div>
+                            <div class="negative">
+                                <h4><i class="fas fa-exclamation-circle"></i> التحديات</h4>
+                                <p>تكرار بعض الإجراءات (خاصة التقارير) دون تصنيف وظيفي</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- تقييم بطاقات الوصف الوظيفي -->
+                <section id="sec1-job-descriptions" class="report-section">
+                    <h2><span class="section-number">5</span> تقييم بطاقات الوصف الوظيفي</h2>
+                    <div class="section-content">
+                        <h3>5.1 وضوح الأدوار والمسؤوليات</h3>
+                        <div class="roles-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>المستوى</th>
+                                        <th>المسميات</th>
+                                        <th>المسؤوليات الأساسية</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>قيادي (M2)</td>
+                                        <td>مدير عام، مدير إدارة</td>
+                                        <td>وضع الاستراتيجيات، إدارة المخاطر</td>
+                                    </tr>
+                                    <tr>
+                                        <td>إشرافي (S1/S2)</td>
+                                        <td>رئيس قسم، مشرف</td>
+                                        <td>تنفيذ الخطط، تطوير الفرق</td>
+                                    </tr>
+                                    <tr>
+                                        <td>تنفيذي (P1/P2)</td>
+                                        <td>أخصائي، أخصائي أول</td>
+                                        <td>مهام فنية يومية، دعم العملاء</td>
+                                    </tr>
+                                    <tr>
+                                        <td>مساند (3-4)</td>
+                                        <td>مساعد</td>
+                                        <td>مهام تحضيرية وإدارية بسيطة</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>5.2 الجدارات الحالية</h3>
+                        <div class="competencies-analysis">
+                            <div class="competency-type">
+                                <h4>الجدارات المشتركة</h4>
+                                <p>التركيز على العميل، التفكير التحليلي، العمل الجماعي</p>
+                            </div>
+                            <div class="competency-type">
+                                <h4>الجدارات الفنية</h4>
+                                <p>إدارة المنصات، تحليل البيانات، حوكمة الجودة</p>
+                            </div>
+                            <div class="competency-type warning">
+                                <h4>التحدي الرئيسي</h4>
+                                <p>عدم وجود وثيقة موحدة للجدارات (تكرار في البطاقات دون تصنيف)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- تحليل الاتساق -->
+                <section id="sec1-alignment" class="report-section">
+                    <h2><span class="section-number">6</span> تحليل الاتساق بين الهيكل–العمليات–الأدوار</h2>
+                    <div class="section-content">
+                        <h3>6.1 الإنجازات الأولية</h3>
+                        <div class="achievements">
+                            <div class="achievement">
+                                <i class="fas fa-check"></i>
+                                <p>بناء قاموس جدارات أولي يشمل 15 جدارة مشتركة و25 جدارة فنية</p>
+                            </div>
+                            <div class="achievement">
+                                <i class="fas fa-check"></i>
+                                <p>ربط الجدارات بالمستويات الوظيفية عبر مصفوفات RACI</p>
+                            </div>
+                        </div>
+
+                        <h3>6.2 الفجوات المؤثرة</h3>
+                        <div class="gaps">
+                            <div class="gap">
+                                <i class="fas fa-times"></i>
+                                <p>عدم وجود هيكل رسمي للعائلات الوظيفية</p>
+                            </div>
+                            <div class="gap">
+                                <i class="fas fa-times"></i>
+                                <p>غياب جدارات حوكمة البيانات في البطاقات الحالية</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- تحليل SWOT -->
+                <section id="sec1-swot" class="report-section">
+                    <h2><span class="section-number">7</span> تحليل SWOT الموحد</h2>
+                    <div class="section-content">
+                        <div class="swot-grid">
+                            <div class="swot-item strengths">
+                                <h3><i class="fas fa-thumbs-up"></i> نقاط القوة</h3>
+                                <ul>
+                                    <li>هيكل تنظيمي متخصص (منصات، سياسات، جودة)</li>
+                                    <li>وجود أدلة إجراءات مفصلة</li>
+                                    <li>توثيق دقيق للخطوات والمسؤوليات</li>
+                                </ul>
+                            </div>
+                            <div class="swot-item weaknesses">
+                                <h3><i class="fas fa-thumbs-down"></i> نقاط الضعف</h3>
+                                <ul>
+                                    <li>تكرار في الإجراءات والجدارات</li>
+                                    <li>عدم وجود قاموس جدارات موحد</li>
+                                    <li>ضعف توثيق الجدارات السلوكية</li>
+                                </ul>
+                            </div>
+                            <div class="swot-item opportunities">
+                                <h3><i class="fas fa-bullseye"></i> الفرص</h3>
+                                <ul>
+                                    <li>ربط القاموس بأنظمة التوظيف والأداء</li>
+                                    <li>توظيف الذكاء الاصطناعي في تجربة العملاء</li>
+                                    <li>تطوير منصة رقمية متكاملة</li>
+                                </ul>
+                            </div>
+                            <div class="swot-item threats">
+                                <h3><i class="fas fa-exclamation-triangle"></i> التهديدات</h3>
+                                <ul>
+                                    <li>تعقيد الهيكل قد يُبطئ اتخاذ القرار</li>
+                                    <li>مخاطر الأمن السيبراني</li>
+                                    <li>التنافس على المواهب الرقمية</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- التوصيات التطويرية -->
+                <section id="sec1-recommendations" class="report-section">
+                    <h2><span class="section-number">8</span> التوصيات التطويرية</h2>
+                    <div class="section-content">
+                        <h3>8.1 الحوكمة والتنظيم</h3>
+                        <div class="recommendation">
+                            <i class="fas fa-cogs"></i>
+                            <div>
+                                <h4>اعتماد دليل حوكمة تشغيلي</h4>
+                                <p>يحتوي على خرائط BPMN للعمليات الحرجة ومصفوفات RACI موحدة</p>
+                            </div>
+                        </div>
+
+                        <h3>8.2 الموارد البشرية</h3>
+                        <div class="recommendation">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>ربط القاموس بدورات العمل</h4>
+                                <p>مقابلات مبنية على الجدارات - برامج تدريب مخصصة لكل جدارة حرجة</p>
+                            </div>
+                        </div>
+
+                        <h3>8.3 تفعيل قاموس الجدارات</h3>
+                        <div class="implementation-roadmap">
+                            <div class="phase">
+                                <div class="phase-header">
+                                    <div class="phase-number">المرحلة 1</div>
+                                    <h4>التصميم</h4>
+                                </div>
+                                <ul>
+                                    <li>استخلاص الجدارات من الوثائق الحالية</li>
+                                    <li>تصنيف الجدارات ومستويات الإتقان</li>
+                                    <li>ربط الجدارات بالمؤشرات</li>
+                                </ul>
+                            </div>
+                            <div class="phase">
+                                <div class="phase-header">
+                                    <div class="phase-number">المرحلة 2</div>
+                                    <h4>المراجعة مع الإدارات</h4>
+                                </div>
+                                <ul>
+                                    <li>ورش عمل مع مدراء الإدارات</li>
+                                    <li>اختبار القاموس مع عينة من الموظفين</li>
+                                    <li>التعديل وفق الملاحظات</li>
+                                </ul>
+                            </div>
+                            <div class="phase">
+                                <div class="phase-header">
+                                    <div class="phase-number">المرحلة 3</div>
+                                    <h4>التفعيل عبر الأنظمة</h4>
+                                </div>
+                                <ul>
+                                    <li>دمج القاموس في أنظمة الموارد البشرية</li>
+                                    <li>تدريب المدراء على استخدام القاموس</li>
+                                    <li>ربط القاموس بعمليات العمل</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- المخططات المرئية -->
+                <section id="sec1-visual" class="report-section">
+                    <h2><span class="section-number">9</span> المخططات المرئية الداعمة</h2>
+                    <div class="section-content">
+                        <!-- مخططات الرسوم البيانية -->
+                        <div class="charts-container">
+                            <div class="chart-wrapper">
+                                <h3>تقييم البنية والمنهجية</h3>
+                                <canvas id="structureChart"></canvas>
+                            </div>
+                            <div class="chart-wrapper">
+                                <h3>نسبة التوافق مع أفضل الممارسات</h3>
+                                <canvas id="complianceChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- إنفوجرافيك -->
+                        <div class="infographic-container">
+                            <h3>إنفوجرافيك (1): واقع أدلة العمل الحالي</h3>
+                            <div class="infographic">
+                                <div class="info-grid">
+                                    <div class="info-box">
+                                        <div class="info-number">4</div>
+                                        <div class="info-label">وثائق رئيسية</div>
+                                    </div>
+                                    <div class="info-box">
+                                        <div class="info-number">12</div>
+                                        <div class="info-label">إجراء مفصّل</div>
+                                    </div>
+                                    <div class="info-box">
+                                        <div class="info-number">8</div>
+                                        <div class="info-label">مؤشرات أداء رئيسية</div>
+                                    </div>
+                                    <div class="info-box">
+                                        <div class="info-number">5</div>
+                                        <div class="info-label">مستويات وظيفية</div>
+                                    </div>
+                                </div>
+                                <div class="competencies-bars">
+                                    <div class="bar-item">
+                                        <span class="bar-label">الجدارات الفنية</span>
+                                        <div class="bar-container">
+                                            <div class="bar-fill technical">85%</div>
+                                        </div>
+                                    </div>
+                                    <div class="bar-item">
+                                        <span class="bar-label">الجدارات السلوكية</span>
+                                        <div class="bar-container">
+                                            <div class="bar-fill behavioral">45%</div>
+                                        </div>
+                                    </div>
+                                    <div class="bar-item">
+                                        <span class="bar-label">الجدارات القيادية</span>
+                                        <div class="bar-container">
+                                            <div class="bar-fill leadership">30%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- الخاتمة -->
+                <section id="sec1-conclusion" class="report-section">
+                    <h2><span class="section-number">10</span> الخاتمة والتوصيات الختامية</h2>
+                    <div class="section-content">
+                        <div class="conclusion-content">
+                            <p>يمثل تقييم أدلة العمل الحالي نقطة انطلاق قوية لتصميم قاموس جدارات وظيفية للمركز السعودي للأعمال. فعلى الرغم من وجود نقاط ضعف في الوثائق الحالية، إلا أنها تمثل أساسًا متينًا يمكن البناء عليه، خاصة في مجال الجدارات الفنية وإدارة الجودة.</p>
+                            
+                            <div class="highlight-box">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>يمكن للمركز السعودي للأعمال أن يحقق تقدمًا كبيرًا في مجال إدارة المواهب من خلال تحويل هذه الوثائق التشغيلية إلى قاموس جدارات موحد يدعم جميع عمليات إدارة الموارد البشرية.</p>
+                            </div>
+                        </div>
+
+                        <div class="final-recommendations">
+                            <div class="recommendation-card">
+                                <h3><i class="fas fa-flag"></i> التوصية الأولى</h3>
+                                <p>تشكيل فريق عمل رسمي لاعتماد قاموس الجدارات وربطه بأنظمة الموارد البشرية خلال 6 أشهر</p>
+                            </div>
+                            <div class="recommendation-card">
+                                <h3><i class="fas fa-project-diagram"></i> التوصية الثانية</h3>
+                                <p>تضمين منهجيات BPMN/RACI في دليل الحوكمة التشغيلي</p>
+                            </div>
+                            <div class="recommendation-card">
+                                <h3><i class="fas fa-chart-line"></i> التوصية الثالثة</h3>
+                                <p>تخصيص ميزانية لبناء لوحات مؤشرات متكاملة (جودة، تجربة العملاء، أداء)</p>
+                            </div>
+                        </div>
+
+                        <div class="signature">
+                            <p><strong>المستشار:</strong> الدكتور أمين السلمي</p>
+                            <p>جاهز لدعم المركز في مراحل التنفيذ والمتابعة</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- الجزء الثاني: تقييم التوصيفات الوظيفية -->
+        <section id="part2" class="report-part">
+            <!-- محتوى مشابه للجزء الأول مع تعديلات -->
+            <div class="cover-page">
+                <div class="cover-header">
+                    <div class="cover-logo">SBC</div>
+                    <h1>تقرير تقييم التوصيفات الوظيفية</h1>
+                    <h2>كأساس لتصميم قاموس الجدارات الوظيفية</h2>
+                    <h3>المركز السعودي للأعمال</h3>
+                </div>
+                
+                <div class="cover-info">
+                    <div class="info-card">
+                        <i class="fas fa-user-tie"></i>
+                        <div>
+                            <h4>المعد</h4>
+                            <p>المستشار: د. أمين السلمي</p>
+                            <p>متابعة المستشار: د. عبدالرحمن الجابر</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4>فريق العمل</h4>
+                            <p>فريق استشاري متخصص في إدارة الجدارات الوظيفية</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <h4>جهة العمل</h4>
+                            <p>المركز السعودي للأعمال</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <h4>التاريخ</h4>
+                            <p>......../......../1446هـ</p>
+                            <p>......../......../2025م</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوى الجزء الثاني سيكون مشابهًا للجزء الأول مع تعديلات في البيانات -->
+            <div class="table-of-contents">
+                <h2><i class="fas fa-list"></i> فهرس التقرير - الجزء الثاني</h2>
+                <div class="toc-content">
+                    <ol class="toc-list">
+                        <li><a href="#sec2-intro">مقدمة</a></li>
+                        <li><a href="#sec2-methodology">منهجية التقييم</a></li>
+                        <li><a href="#sec2-analysis">تحليل الأوصاف الوظيفية الحالية</a></li>
+                        <li><a href="#sec2-strengths">نقاط القوة في الأوصاف الوظيفية</a></li>
+                        <li><a href="#sec2-weaknesses">نقاط الضعف والتحديات</a></li>
+                        <li><a href="#sec2-recommendations">الاقتراحات لتطوير الأوصاف الوظيفية</a></li>
+                        <li><a href="#sec2-roadmap">خارطة الطريق للتنفيذ</a></li>
+                        <li><a href="#sec2-conclusion">التوصيات الختامية</a></li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- محتوى تقرير الجزء الثاني -->
+            <div class="report-sections">
+                <!-- سيتم ملؤه بمحتوى الجزء الثاني -->
+                <section class="report-section">
+                    <h2>الجزء الثاني: تقييم التوصيفات الوظيفية</h2>
+                    <div class="section-content">
+                        <p>هذا الجزء يحتوي على تقييم شامل للتوصيفات الوظيفية المتاحة في المركز السعودي للأعمال.</p>
+                        <!-- يمكن إضافة المزيد من المحتوى هنا -->
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- أزرار التنقل السريع -->
+    <div class="quick-nav">
+        <button class="quick-btn" onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <button class="quick-btn" onclick="scrollToSection('toc')">
+            <i class="fas fa-list"></i>
+        </button>
+        <button class="quick-btn" onclick="scrollToSection('infographics')">
+            <i class="fas fa-chart-bar"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
